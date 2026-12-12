@@ -7,6 +7,17 @@
    ========================================================================== */
 window.NEBULOSA_NOVIDADES = [
   {
+    versao: '1.3',
+    itens: [
+      '#pratododia: modo cozinha, com um passo por vez em letra grande, tela sempre acesa, ingredientes para ir marcando e temporizadores com alarme lidos do próprio texto da receita.',
+      '#pratododia: favoritas, notas de 1 a 5 e “Fiz hoje”, com novas ordens na lista (Mais feitas, Mais bem avaliadas, Mais baratas por porção).',
+      '#pratododia: alergênicos nas receitas e restrições das pessoas da casa; receitas e cardápio avisam, e o cardápio automático pode escolher só o que serve para todos.',
+      '#pratododia: valor energético e custo do cardápio, com médias por pessoa e orçamento semanal, e “Com o que tenho”, que mostra o que dá para fazer com o que há em casa.',
+      '#pratododia: estatísticas e conquistas, compartilhar receita e lista de compras. As categorias “Celíaco” e “Diabético” agora se chamam Sem glúten e Sem açúcar adicionado, e arquivos antigos são atualizados sozinhos.',
+      'Versão 1.3 em todos os programas, manuais e páginas do Workspace.'
+    ]
+  },
+  {
     versao: '1.2',
     itens: [
       'PazNoBolso: contas e cartões. Cadastre contas bancárias, carteira, cartões de crédito e investimentos, com saldo e extrato; cada compra no cartão entra na fatura certa, e pagar a fatura é uma transferência.',

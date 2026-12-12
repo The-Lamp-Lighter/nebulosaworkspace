@@ -835,3 +835,101 @@
     "não": ["no", "no"]
   });
 })();
+
+/* #pratododia 1.1: textos novos (favoritas, modo cozinha, alergênicos, família, custo, "Com o que tenho", estatísticas) */
+(function () {
+  var I = window.NebulosaIdiomas; if (!I) return;
+  I.registrar({
+    // menu e categorias revistas
+    'Com o que tenho': ['What I have', 'Con lo que tengo'],
+    'Estatísticas': ['Statistics', 'Estadísticas'],
+    'Café da manhã': ['Breakfast', 'Desayuno'],
+    'Sem glúten': ['Gluten-free', 'Sin gluten'],
+    'Sem lactose': ['Lactose-free', 'Sin lactosa'],
+    'Low carb': ['Low carb', 'Bajo en carbohidratos'],
+    'Sem açúcar adicionado': ['No added sugar', 'Sin azúcar añadido'],
+    'Peixaria': ['Fish counter', 'Pescadería'], 'Congelados': ['Frozen', 'Congelados'], 'Temperos': ['Spices', 'Especias'], 'Bebidas': ['Drinks', 'Bebidas'],
+    // nutrição (nomes da rotulagem)
+    'Valor energético': ['Energy', 'Valor energético'], 'Gorduras totais': ['Total fat', 'Grasas totales'], 'Fibras alimentares': ['Dietary fiber', 'Fibra alimentaria'],
+    'Valor energético (kcal)': ['Energy (kcal)', 'Valor energético (kcal)'], 'Gorduras totais (g)': ['Total fat (g)', 'Grasas totales (g)'], 'Fibras alimentares (g)': ['Dietary fiber (g)', 'Fibra alimentaria (g)'],
+    'Valores estimados por porção, informados no cadastro da receita.': ['Estimated values per serving, as entered in the recipe.', 'Valores estimados por porción, informados en la receta.'],
+    'Margem esquerda (mm)': ['Left margin (mm)', 'Margen izquierdo (mm)'], 'Margem direita (mm)': ['Right margin (mm)', 'Margen derecho (mm)'],
+    // receita
+    'Modo cozinha': ['Cooking mode', 'Modo cocina'], 'Favorita': ['Favorite', 'Favorita'], 'Favoritas': ['Favorites', 'Favoritas'],
+    'Marcar como favorita': ['Mark as favorite', 'Marcar como favorita'], 'Tirar das favoritas': ['Remove from favorites', 'Quitar de favoritas'],
+    'Marcada como favorita.': ['Marked as favorite.', 'Marcada como favorita.'], 'Saiu das favoritas.': ['Removed from favorites.', 'Quitada de favoritas.'],
+    'Fiz hoje': ['Made it today', 'La hice hoy'], 'Custo estimado': ['Estimated cost', 'Costo estimado'], 'Compartilhar': ['Share', 'Compartir'],
+    'Sua nota para a receita': ['Your rating for the recipe', 'Tu nota para la receta'], 'Nota {1} de 5': ['Rating {1} of 5', 'Nota {1} de 5'],
+    'Ainda não marcada como feita.': ['Not marked as made yet.', 'Aún no marcada como hecha.'],
+    'Feita {1#} vez, a última em {2}.': ['Made {1} time, last on {2}.', 'Hecha {1} vez, la última el {2}.'],
+    'Feita {1#} vezes, a última em {2}.': ['Made {1} times, last on {2}.', 'Hecha {1} veces, la última el {2}.'],
+    'Anotado: feita hoje. Bom apetite!': ['Noted: made today. Enjoy your meal!', 'Anotado: hecha hoy. ¡Buen provecho!'],
+    'Já estava marcada como feita hoje.': ['It was already marked as made today.', 'Ya estaba marcada como hecha hoy.'],
+    'Alergênicos': ['Allergens', 'Alérgenos'], 'detecção automática': ['automatic detection', 'detección automática'], 'Contém {1}': ['Contains {1}', 'Contiene {1}'],
+    'Nenhum dos principais alergênicos foi encontrado nos ingredientes.': ['None of the main allergens was found in the ingredients.', 'No se encontró ninguno de los principales alérgenos en los ingredientes.'],
+    'Detectado pelo nome dos ingredientes. Confira sempre os rótulos: produtos industrializados podem conter traços.': ['Detected from ingredient names. Always check labels: processed products may contain traces.', 'Detectado por el nombre de los ingredientes. Revisa siempre las etiquetas: los productos industrializados pueden contener trazas.'],
+    'Atenção para a família:': ['Heads-up for the family:', 'Atención para la familia:'],
+    'glúten': ['gluten', 'gluten'], 'leite': ['milk', 'leche'], 'lactose': ['lactose', 'lactosa'], 'ovo': ['egg', 'huevo'], 'amendoim': ['peanut', 'maní'], 'castanhas': ['tree nuts', 'frutos secos'],
+    'soja': ['soy', 'soja'], 'peixe': ['fish', 'pescado'], 'frutos do mar': ['shellfish', 'mariscos'], 'gergelim': ['sesame', 'sésamo'],
+    'carne ou peixe': ['meat or fish', 'carne o pescado'], 'ingrediente de origem animal': ['animal-based ingredient', 'ingrediente de origen animal'],
+    // editor
+    'Custo (opcional)': ['Cost (optional)', 'Costo (opcional)'], 'Custo estimado da receita inteira (R$)': ['Estimated cost of the whole recipe (R$)', 'Costo estimado de la receta entera (R$)'],
+    'Some o preço dos ingredientes usados. O aplicativo calcula o custo por porção e o custo do cardápio e dos eventos.': ['Add up the price of the ingredients used. The app works out the cost per serving and the cost of menus and events.', 'Suma el precio de los ingredientes usados. La aplicación calcula el costo por porción y el costo del menú y de los eventos.'],
+    'Confira as categorias': ['Check the categories', 'Revisa las categorías'], 'Salvar assim mesmo': ['Save anyway', 'Guardar de todos modos'],
+    'Quem segue essa dieta confia na categoria. Se for engano, cancele e ajuste os ingredientes ou as categorias.': ['People on this diet trust the category. If it is a mistake, cancel and fix the ingredients or categories.', 'Quien sigue esa dieta confía en la categoría. Si es un error, cancela y ajusta los ingredientes o las categorías.'],
+    // lista de receitas
+    'Mais feitas': ['Most made', 'Más hechas'], 'Mais bem avaliadas': ['Best rated', 'Mejor valoradas'], 'Mais baratas por porção': ['Cheapest per serving', 'Más baratas por porción'],
+    'Pesquisar receitas e ingredientes': ['Search recipes and ingredients', 'Buscar recetas e ingredientes'],
+    // cardápio
+    'Resumo do período': ['Period summary', 'Resumen del período'], 'Nutrição por pessoa': ['Nutrition per person', 'Nutrición por persona'], 'média por dia': ['daily average', 'promedio diario'],
+    'Variedade': ['Variety', 'Variedad'], 'Família': ['Family', 'Familia'], 'nos preparos do período': ['for the dishes in this period', 'en las preparaciones del período'],
+    'Definir orçamento semanal': ['Set weekly budget', 'Definir presupuesto semanal'], 'Mudar o orçamento semanal': ['Change weekly budget', 'Cambiar el presupuesto semanal'],
+    'Orçamento semanal': ['Weekly budget', 'Presupuesto semanal'], 'Valor por semana (R$)': ['Amount per week (R$)', 'Valor por semana (R$)'], 'Orçamento': ['Budget', 'Presupuesto'],
+    'Orçamento semanal do cardápio (R$)': ['Weekly menu budget (R$)', 'Presupuesto semanal del menú (R$)'],
+    'Usado no resumo do cardápio para comparar com o custo estimado das receitas. Deixe em branco para não usar.': ['Used in the menu summary to compare with the estimated cost of the recipes. Leave blank to skip.', 'Se usa en el resumen del menú para comparar con el costo estimado de las recetas. Déjalo en blanco para no usarlo.'],
+    'Cadastre o custo das receitas (no editor) para ver o total.': ['Enter recipe costs (in the editor) to see the total.', 'Registra el costo de las recetas (en el editor) para ver el total.'],
+    'Que tal variar?': ['How about some variety?', '¿Qué tal variar?'], 'Nenhuma receita se repete mais de duas vezes.': ['No recipe repeats more than twice.', 'Ninguna receta se repite más de dos veces.'],
+    // modo cozinha
+    'Sair': ['Exit', 'Salir'], 'Tela sempre acesa': ['Screen kept on', 'Pantalla siempre encendida'], 'Passo {1} de {2}': ['Step {1} of {2}', 'Paso {1} de {2}'],
+    'Anterior': ['Previous', 'Anterior'], 'Próximo': ['Next', 'Siguiente'], 'Concluir': ['Finish', 'Terminar'], 'Pronto!': ['Done!', '¡Listo!'],
+    'Voltar ao último passo': ['Back to the last step', 'Volver al último paso'], 'Marcar como feita hoje': ['Mark as made today', 'Marcar como hecha hoy'], 'Marcar {1}': ['Set {1}', 'Marcar {1}'],
+    'Sair do modo cozinha': ['Leave cooking mode', 'Salir del modo cocina'], 'Sair mesmo assim': ['Leave anyway', 'Salir de todos modos'],
+    'Há temporizadores rodando. Sair do modo cozinha encerra todos eles.': ['Timers are running. Leaving cooking mode stops all of them.', 'Hay temporizadores en marcha. Salir del modo cocina los detiene todos.'],
+    'Tempo! {1} terminou.': ['Time! {1} is up.', '¡Tiempo! {1} terminó.'],
+    // família
+    'Família e restrições alimentares': ['Family and dietary restrictions', 'Familia y restricciones alimentarias'], 'Adicionar pessoa': ['Add person', 'Agregar persona'],
+    'Alergias e intolerâncias': ['Allergies and intolerances', 'Alergias e intolerancias'], 'Dieta': ['Diet', 'Dieta'], 'Sem restrições': ['No restrictions', 'Sin restricciones'],
+    'Glúten': ['Gluten', 'Gluten'], 'Leite (proteína do leite)': ['Milk (milk protein)', 'Leche (proteína de la leche)'], 'Lactose': ['Lactose', 'Lactosa'], 'Ovo': ['Egg', 'Huevo'],
+    'Amendoim': ['Peanut', 'Maní'], 'Castanhas e nozes': ['Tree nuts', 'Frutos secos'], 'Soja': ['Soy', 'Soja'], 'Peixe': ['Fish', 'Pescado'], 'Crustáceos e moluscos': ['Shellfish', 'Crustáceos y moluscos'],
+    'Gergelim': ['Sesame', 'Sésamo'], 'Sem carne (vegetariano)': ['No meat (vegetarian)', 'Sin carne (vegetariano)'], 'Sem nada de origem animal (vegano)': ['Nothing animal-based (vegan)', 'Nada de origen animal (vegano)'],
+    'Cadastre quem tem alergia, intolerância ou segue uma dieta. O aplicativo avisa nas receitas e no cardápio, e a geração automática pode escolher só o que serve para todos.': ['Add anyone with an allergy, intolerance or special diet. The app warns you in recipes and menus, and automatic menus can pick only what suits everyone.', 'Registra a quien tenga alergia, intolerancia o siga una dieta. La aplicación avisa en las recetas y en el menú, y la generación automática puede elegir solo lo que sirve para todos.'],
+    'A detecção é feita pelo nome dos ingredientes e não substitui a leitura dos rótulos.': ['Detection is based on ingredient names and does not replace reading labels.', 'La detección se hace por el nombre de los ingredientes y no reemplaza la lectura de las etiquetas.'],
+    // com o que tenho
+    'O que você tem em casa': ['What you have at home', 'Lo que tienes en casa'], 'Separe vários por vírgula. A lista fica guardada no cadastro.': ['Separate several with commas. The list is saved in your collection.', 'Separa varios con comas. La lista se guarda en el registro.'],
+    'Nenhum ingrediente ainda.': ['No ingredients yet.', 'Aún no hay ingredientes.'], 'Limpar a lista': ['Clear the list', 'Vaciar la lista'],
+    'Sempre tenho em casa ({1})': ['Always at home ({1})', 'Siempre tengo en casa ({1})'], 'Dá para fazer agora': ['You can make it now', 'Se puede hacer ahora'], 'Falta pouco': ['Almost there', 'Falta poco'],
+    'Pôr o que falta na lista': ['Add what is missing to the list', 'Poner lo que falta en la lista'], 'Falta: {1}': ['Missing: {1}', 'Falta: {1}'],
+    'Tem {1} de {2} ingredientes': ['Has {1} of {2} ingredients', 'Tiene {1} de {2} ingredientes'], 'Tem todos os {1} ingredientes': ['Has all {1} ingredients', 'Tiene los {1} ingredientes'],
+    'Outras receitas que usam o que você tem ({1})': ['Other recipes that use what you have ({1})', 'Otras recetas que usan lo que tienes ({1})'],
+    // estatísticas
+    'preparos registrados': ['dishes logged', 'preparaciones registradas'], 'feitas neste mês': ['made this month', 'hechas este mes'], 'com foto': ['with photo', 'con foto'],
+    'semana planejada seguida': ['week planned in a row', 'semana planificada seguida'], 'semanas planejadas seguidas': ['weeks planned in a row', 'semanas planificadas seguidas'],
+    'Esquecidas há mais de 60 dias': ['Forgotten for over 60 days', 'Olvidadas hace más de 60 días'], 'Refeições planejadas por semana': ['Meals planned per week', 'Comidas planificadas por semana'],
+    'Receitas por tipo': ['Recipes by type', 'Recetas por tipo'], 'Conquistas': ['Achievements', 'Logros'], 'Conquistada': ['Unlocked', 'Conseguido'], 'nunca registrada': ['never logged', 'nunca registrada'],
+    'Que tal pôr uma delas no cardápio desta semana?': ['How about adding one of them to this week’s menu?', '¿Qué tal poner una de ellas en el menú de esta semana?'],
+    'Primeira receita': ['First recipe', 'Primera receta'], 'Caderno cheio': ['Full notebook', 'Cuaderno lleno'], 'Olho de fotógrafo': ['Photographer’s eye', 'Ojo de fotógrafo'],
+    'Mão na massa': ['Hands-on', 'Manos a la obra'], 'Chef da casa': ['House chef', 'Chef de la casa'], 'Semana planejada': ['Planned week', 'Semana planificada'],
+    'Rotina de planejamento': ['Planning routine', 'Rutina de planificación'], 'Cozinha variada': ['Varied cooking', 'Cocina variada'], 'Paladar exigente': ['Discerning palate', 'Paladar exigente'], 'Anfitrião': ['Host', 'Anfitrión'],
+    // arquivo e segurança
+    'Baixado como {1}': ['Downloaded as {1}', 'Descargado como {1}'], 'Confira o arquivo baixado': ['Check the downloaded file', 'Revisa el archivo descargado'],
+    'O arquivo está na pasta, continuar': ['The file is in the folder, continue', 'El archivo está en la carpeta, continuar'],
+    'Na dúvida, cancele e toque em Salvar de novo.': ['If in doubt, cancel and tap Save again.', 'Si tienes dudas, cancela y toca Guardar de nuevo.'],
+    'Arquivo {1} enviado para os downloads. Confira se ele chegou à pasta.': ['File {1} sent to downloads. Check that it reached the folder.', 'Archivo {1} enviado a descargas. Revisa que haya llegado a la carpeta.'],
+    'Texto copiado. Cole onde quiser enviar.': ['Text copied. Paste it wherever you want to send it.', 'Texto copiado. Pégalo donde quieras enviarlo.'],
+    'Compartilhar o que falta comprar': ['Share what is left to buy', 'Compartir lo que falta comprar'],
+    'Pôr no cardápio': ['Add to menu', 'Poner en el menú'],
+    'última em {1}': ['last on {1}', 'última el {1}'], '{1}×': ['{1}×', '{1}×'], 'semana de {1}': ['week of {1}', 'semana del {1}'],
+    'Feita {1}': ['Made {1}', 'Hecha {1}']
+  });
+})();
+
