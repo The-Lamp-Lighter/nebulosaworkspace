@@ -7,6 +7,17 @@
    ========================================================================== */
 window.NEBULOSA_NOVIDADES = [
   {
+    versao: '1.2',
+    itens: [
+      'PazNoBolso: contas e cartões. Cadastre contas bancárias, carteira, cartões de crédito e investimentos, com saldo e extrato; cada compra no cartão entra na fatura certa, e pagar a fatura é uma transferência.',
+      'PazNoBolso: nova tela Hoje e Contas a pagar e receber. Lançamentos com data futura ficam a pagar (ou a receber) até você dar baixa, e os atrasados aparecem em destaque.',
+      'PazNoBolso: plano de contas com grupos, códigos e natureza (fixa, variável, financeira ou movimento), DRE gerencial, painel com indicadores e novos relatórios, como fluxo de caixa e inadimplência.',
+      'PazNoBolso: planilha completa do Excel para alterar e importar de volta, com conferência antes de gravar, e reimportar não duplica lançamentos. Também há uma demonstração com uma família fictícia para conhecer o programa.',
+      'PazNoBolso: arquivos antigos são convertidos sozinhos para o formato novo, e o manual foi reescrito.',
+      'Versão 1.2 em todos os programas, manuais e páginas do Workspace.'
+    ]
+  },
+  {
     versao: '1.1',
     itens: [
       'Fluxo: nova aba Ondas, um estúdio para transformar uma música em vídeo. Barras, linhas de onda, círculos, equalizador de pontos, anéis de batida, partículas, textos e imagens que reagem a graves, médios, agudos e batidas, com 8 modelos prontos.',

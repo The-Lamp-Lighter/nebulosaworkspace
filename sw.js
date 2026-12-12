@@ -30,7 +30,7 @@
    Isto NÃO torna o site instalável: não há manifest nem botão de instalar.
    Ao mudar a versão (ferramentas/versao.py), a cópia antiga é apagada sozinha.
    ========================================================================== */
-const VERSAO = '1.1';
+const VERSAO = '1.2';
 const CACHE = 'nebulosa-site-' + VERSAO;
 const FONTES = 'nebulosa-fontes';
 const BASICO = [
