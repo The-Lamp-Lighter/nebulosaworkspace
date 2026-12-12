@@ -7,6 +7,17 @@
    ========================================================================== */
 window.NEBULOSA_NOVIDADES = [
   {
+    versao: '1.4',
+    itens: [
+      'EmCanto: barra por contexto (Tocar, Escrever, Exibir), velocidade de estudo de 50% a 125% separada do andamento e contagem inicial de um compasso.',
+      'EmCanto: cifras (tecla K), em letras ou solfejo, que acompanham a transposição e vão para o MusicXML.',
+      'EmCanto: faixas de ensaio em MP3 ou WAV, com uma voz em destaque e as outras mais baixas, de uma voz ou de todas (um arquivo por voz, num .zip).',
+      'EmCanto: revisão lado a lado com o original, PDFs longos lidos uma página por vez (até 60) e letra em espanhol no reconhecimento. O OCR pode ser guardado todo de uma vez para uso sem internet.',
+      'EmCanto: cópia de recuperação por projeto, aviso antes de trocar de partitura sem salvar, arquivos .emcanto bem menores e mais opções de acessibilidade.',
+      'Versão 1.4 em todos os programas, manuais e páginas do Workspace.'
+    ]
+  },
+  {
     versao: '1.3',
     itens: [
       '#pratododia: modo cozinha, com um passo por vez em letra grande, tela sempre acesa, ingredientes para ir marcando e temporizadores com alarme lidos do próprio texto da receita.',
