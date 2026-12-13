@@ -79,3 +79,13 @@
 :root[data-skin="nebulosa"] dialog.janela::backdrop { background: rgba(27, 29, 56, .55); }
 :root[data-skin="nebulosa"] .rv-meta dt .ic { color: #E0761F; }
 :root[data-skin="nebulosa"] ::selection { background: rgba(167, 120, 255, .40); }
+
+/* ==========================================================================
+   (1.6) CELULAR DEITADO — vale com qualquer aparência (não depende de data-skin).
+   Fica aqui, e não no index.html, para continuar valendo quando o #pratododia for atualizado.
+   Com a tela baixa, a barra de baixo (Receitas, Cardápio, Compras…) fica mais fina.
+   ========================================================================== */
+@media (max-height:500px){
+  .barra a,.barra button{min-height:40px;flex-direction:row;gap:6px;font-size:.78rem}
+  .barra .ic{width:20px;height:20px}
+}

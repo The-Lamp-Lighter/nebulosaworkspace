@@ -34,16 +34,27 @@ body[data-view="app"] #shell{grid-template-columns:var(--rail-s) 1fr}
 /* ---------- menu lateral ---------- */
 #rail{position:relative;z-index:30;background:linear-gradient(180deg,var(--bg2),var(--bg));border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 10px;gap:4px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--panel2) transparent;width:var(--rail);transition:width .45s var(--ease),box-shadow .3s}
 body[data-view="app"] #rail{width:var(--rail-s)}
-body[data-view="app"] #rail:hover,body[data-view="app"] #rail:focus-within{width:var(--rail);box-shadow:var(--shadow)}
+/* (1.6) o menu só se abre sozinho com mouse (hover de verdade) ou navegando pelo teclado (:focus-visible).
+   Antes abria também com :focus-within e :hover "presos" depois de um toque, cobrindo o programa no celular e no tablet. */
+@media (hover:hover) and (pointer:fine){body[data-view="app"] #rail:hover{width:var(--rail);box-shadow:var(--shadow)}}
+body[data-view="app"] #rail:has(:focus-visible){width:var(--rail);box-shadow:var(--shadow)}
+@media (hover:hover) and (pointer:fine){
+  body[data-view="app"] #rail.recolher:hover:not(:has(:focus-visible)){width:var(--rail-s);box-shadow:none}
+  body[data-view="app"] #rail.recolher:hover:not(:has(:focus-visible)) .rl,body[data-view="app"] #rail.recolher:hover:not(:has(:focus-visible)) .grp{opacity:0}
+}
 .brandrow{display:flex;align-items:center;gap:12px;padding:6px 8px 14px;border:0;background:none;text-align:left;border-radius:12px}
 .brandrow img{width:38px;height:38px;flex:none;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .mk img{width:100%;height:100%;object-fit:contain}
 .brandrow b{display:block;font:700 17px var(--display);letter-spacing:.4px;white-space:nowrap}
 .brandrow small{display:block;color:var(--ink3);font-size:11.5px;white-space:nowrap}
 .rl{white-space:nowrap;opacity:1;transition:opacity .25s}
-body[data-view="app"] #rail:not(:hover):not(:focus-within) .rl{opacity:0}
+body[data-view="app"] #rail .rl{opacity:0}
+@media (hover:hover) and (pointer:fine){body[data-view="app"] #rail:hover .rl{opacity:1}}
+body[data-view="app"] #rail:has(:focus-visible) .rl{opacity:1}
 .grp{font:700 11px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);padding:14px 12px 4px;white-space:nowrap}
-body[data-view="app"] #rail:not(:hover):not(:focus-within) .grp{opacity:0}
+body[data-view="app"] #rail .grp{opacity:0}
+@media (hover:hover) and (pointer:fine){body[data-view="app"] #rail:hover .grp{opacity:1}}
+body[data-view="app"] #rail:has(:focus-visible) .grp{opacity:1}
 .ritem{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;border-radius:12px;padding:9px 10px;color:var(--ink2);position:relative;text-align:left;transition:background .2s,color .2s}
 .ritem:hover{background:rgba(167,120,255,.12);color:var(--ink)}
 .ritem[aria-current="page"]{background:rgba(167,120,255,.20);color:var(--ink)}
@@ -496,4 +507,127 @@ h2.sarq .lnk{font:500 12px var(--ui);letter-spacing:0;text-transform:none}
   #rail.rola{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
   #rail.rola.fim{-webkit-mask-image:none;mask-image:none}
   .chip.send .t{display:none}
+}
+
+/* ==========================================================================
+   (1.6) CELULAR — revisão completa
+   Em pé (até 820 px de largura): programas numa barra embaixo, com nome; abas na própria barra de cima
+   (antes tinham uma linha só delas); o que não cabe na barra de cima vai para "Mais".
+   Deitado (tela baixa, até 500 px de altura): trilho fino de ícones à esquerda e barra de cima baixa
+   (antes aparecia o menu de computador aberto, cobrindo um terço da tela).
+   ========================================================================== */
+.chip.mais{display:none;padding:0 10px}
+.chip.mais svg{width:18px;height:18px}
+#maisPanel{right:10px;top:calc(var(--top) + 8px);width:min(340px,calc(100vw - 20px));padding:16px 10px 10px;max-height:calc(100dvh - var(--top) - 20px);overflow:auto}
+#maisPanel h3{margin:0 8px 8px;font:700 18px var(--display)}
+#maisPanel .mlist{display:grid;gap:2px}
+#maisPanel .mitem{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;background:none;text-align:left;border-radius:12px;padding:7px 8px;color:var(--ink);text-decoration:none;font:inherit}
+#maisPanel .mitem:hover,#maisPanel .mitem:active{background:rgba(167,120,255,.14)}
+#maisPanel .mitem .ric{width:34px;height:34px}
+#maisPanel .mitem b{display:block;font-weight:600;font-size:14.5px}
+#maisPanel .mitem small{display:block;color:var(--ink3);font-size:12px;overflow-wrap:anywhere}
+.manifesto .mfmais{display:none;margin-top:4px;color:var(--p);font-weight:600;font-size:14px}
+:root[data-theme="light"] .manifesto .mfmais{color:#7b4fe0}
+
+/* sem mouse (toque): os atalhos de teclado não servem para nada e só ocupam espaço */
+@media (hover:none){
+  .chip kbd,.search kbd,.foot .tips{display:none}
+  .card:hover,.ucard:hover,.rchip:hover,.tema:hover,.search:hover{transform:none}
+  .card:hover .art svg{transform:none}
+}
+
+/* ---------- em pé ---------- */
+@media (max-width:820px){
+  :root{--top:50px}
+  #shell{grid-template-rows:minmax(0,1fr) auto}
+  #rail,body[data-view="app"] #rail,body[data-view="app"] #rail:hover,body[data-view="app"] #rail:has(:focus-visible){height:auto;min-height:58px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:none;width:100%}
+  .ritem{flex:1 0 58px;flex-direction:column;gap:2px;padding:4px 2px;border-radius:10px;min-width:58px;max-width:84px}
+  .ritem .ric{width:30px;height:30px;border-radius:9px}
+  .ritem .ric svg{width:18px;height:18px}
+  /* o nome do programa embaixo do ícone (antes só o ícone: difícil saber qual era qual) */
+  #rail .ritem .rl,body[data-view="app"] #rail .ritem .rl{display:block;opacity:1;font-size:10.5px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:inherit}
+  .ritem[aria-current="page"]::before{bottom:auto;top:-4px;border-radius:0 0 4px 4px;left:14px;right:14px}
+  :root{padding-bottom:0}
+  /* barra de cima: só o essencial; o resto fica em "Mais" */
+  #top{gap:6px;padding:0 8px 0 12px}
+  .chip{height:38px;padding:0 10px}
+  #btnMail,#btnDoeTop,#btnLang,#btnFs{display:none!important}
+  .chip.mais{display:inline-flex}
+  /* abas dentro da barra de cima (antes: uma linha só para elas, 44 px a menos de programa) */
+  body.tem-abas #tabs{position:static;height:auto;padding:0;background:none;border:0;flex:1;min-width:0}
+  body.tem-abas #stage{margin-top:0}
+  .tab{height:38px;padding:0 4px 0 8px;gap:6px}
+  .tab .tic{width:22px;height:22px}
+  .tab[aria-selected="false"]{padding:0 6px}
+  .tab[aria-selected="false"]>span:not(.tic),.tab[aria-selected="false"] .x{display:none}
+  .tab[aria-selected="true"]>span:not(.tic){max-width:96px;overflow:hidden;text-overflow:ellipsis}
+  .tab .x{width:28px;height:28px}
+  /* tela inicial */
+  #home{padding:18px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+  h1.big{font-size:clamp(26px,8vw,34px);margin-bottom:16px}
+  .search{height:48px;border-radius:14px}
+  .mfwrap{margin-top:18px;gap:12px}
+  .manifesto{padding:16px 16px 14px;border-radius:18px}
+  .manifesto:not(.nobox):not(.aberto) p:nth-of-type(n+2){display:none}
+  .manifesto:not(.nobox) .mfmais{display:inline-block}
+  .manifesto:not(.nobox):not(.aberto) p:first-of-type{color:var(--ink2);font-weight:400;margin-bottom:0}
+  .nlogo{min-height:150px}
+  .dica{margin-top:12px;padding:12px;gap:10px}
+  h2.sec{margin:24px 0 10px}
+  #termosBar{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- cartões compactos (em pé e deitado): ícone à esquerda, texto à direita ---------- */
+@media (max-width:820px),(min-width:821px) and (max-height:500px){
+  .grid{gap:10px}
+  .card{flex-direction:row;min-height:0;border-radius:16px}
+  .art{width:74px;height:auto;min-height:92px}
+  .art::after{width:90px;height:90px;right:-40px;bottom:-40px}
+  .art svg{left:calc(50% - 17px);bottom:auto;top:calc(50% - 17px);width:34px;height:34px}
+  .art .tag{display:none}
+  .cbody{padding:11px 14px 12px;gap:2px;min-width:0}
+  .cbody h3{font-size:17px;flex-wrap:wrap;gap:6px}
+  .cbody p.fn{font-size:13px}
+  .cbody p:not(.fn){font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cbody .go{display:none}
+  .ugrid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .foot{margin-top:28px}
+  .recent{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+  .recent::-webkit-scrollbar{display:none}
+  .rchip{flex:none}
+  /* painéis e janelas: cabem na tela mesmo com a barra do navegador aparecendo */
+  #skinPanel,#notifPanel,#sendPanel,#mailPanel,#langPanel,#maisPanel{max-height:calc(100dvh - var(--top) - 20px);overflow:auto}
+  #about,#acessos,#backup,#novidades,.modal.doar{max-height:calc(100dvh - 24px)}
+  .modal{padding:20px 18px}
+  #palette{top:calc(var(--top) + 8px)}
+  .plist{max-height:min(46dvh,420px)}
+}
+
+/* ---------- deitado (tela baixa: celular na horizontal) ---------- */
+@media (min-width:821px) and (max-height:500px){
+  :root{--top:44px;--rail:60px;--rail-s:60px}
+  #shell,body[data-view="app"] #shell{grid-template-columns:calc(60px + env(safe-area-inset-left,0px)) minmax(0,1fr);transition:none}
+  #rail,body[data-view="app"] #rail,body[data-view="app"] #rail:has(:focus-visible){width:calc(60px + env(safe-area-inset-left,0px));padding:6px 6px 6px calc(6px + env(safe-area-inset-left,0px));gap:2px;box-shadow:none}
+  .brandrow{padding:2px 4px 6px;justify-content:center}
+  .brandrow img{width:32px;height:32px}
+  #rail .rl,.grp,.rfoot,.ritem .soon{display:none}
+  .ritem{justify-content:center;padding:5px}
+  .ritem .ric{width:32px;height:32px}
+  .ritem .dot{position:absolute;right:4px;top:4px;width:7px;height:7px;margin:0}
+  .ritem[aria-current="page"]::before{left:-6px;top:8px;bottom:8px}
+  #top{gap:6px;padding:0 10px}
+  .chip{height:34px}
+  .chip .t{display:none}
+  #crumb{font-size:13px}
+  #btnMail,#btnDoeTop,#btnLang{display:none!important}
+  .chip.mais{display:inline-flex}
+  #home{padding:16px 22px 30px}
+  h1.big{font-size:28px;margin-bottom:12px}
+  .mfwrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:16px}
+  .manifesto:not(.nobox):not(.aberto) p:nth-of-type(n+2){display:none}
+  .manifesto:not(.nobox) .mfmais{display:inline-block}
+  .nlogo{min-height:160px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #termosBar{bottom:10px}
+  #notifs{top:calc(var(--top) + 6px)}
 }

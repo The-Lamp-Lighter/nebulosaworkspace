@@ -44,3 +44,38 @@
   }
 }
 :root[data-skin="nebulosa"] ::selection { background: rgba(167, 120, 255, .45); }
+
+/* ==========================================================================
+   (1.6) CELULAR — vale com qualquer aparência (não depende de data-skin).
+   A coluna da página não pode crescer além da tela: antes a barra de menus e a de ferramentas
+   empurravam a página para 563 px e o celular mostrava tudo encolhido (zoom afastado).
+   ========================================================================== */
+#app{grid-template-columns:minmax(0,1fr)}
+#topo>*,#formula>*{min-width:0}
+#menus{min-width:0;overflow-x:auto;scrollbar-width:none}
+#menus::-webkit-scrollbar{display:none}
+.fbarwrap{min-width:0;flex:1}
+#fbar{width:100%;min-width:0}
+@media (max-width:640px){
+  #topo{gap:4px;padding:4px 6px}
+  #menus{flex:1}
+  #menus button{padding:8px 8px;font-size:13.5px}
+  .acoes{flex:none}
+  #ferramentas{padding:5px 6px;scrollbar-width:none}
+  #ferramentas::-webkit-scrollbar{display:none}
+  #formula{padding:5px 6px;gap:4px}
+  .caixanome{width:64px;flex:none}
+  #corpo{padding:0 4px}
+  #rodape{padding:0 6px 4px;gap:6px}
+  #painel{left:6px;right:6px;top:auto;bottom:46px;max-height:60%;width:auto}
+}
+/* celular deitado: barras mais finas, mais linhas da planilha à vista */
+@media (max-height:500px){
+  #topo{min-height:40px;padding:3px 8px}
+  #ferramentas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 8px}
+  #ferramentas::-webkit-scrollbar{display:none}
+  #ferramentas .grp{flex:none}
+  #formula{padding:4px 8px}
+  #rodape{min-height:34px;padding-bottom:3px}
+  #painel{top:8px;bottom:40px}
+}

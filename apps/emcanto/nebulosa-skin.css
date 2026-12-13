@@ -18,3 +18,18 @@
   --shadow:0 1px 2px rgba(50,53,89,.14),0 6px 20px rgba(50,53,89,.12);
 }
 :root[data-skin="nebulosa"] ::selection{background:rgba(167,120,255,.45)}
+
+/* ==========================================================================
+   (1.6) CELULAR DEITADO — vale com qualquer aparência (não depende de data-skin).
+   Fica aqui, e não no index.html, para continuar valendo quando o EmCanto for atualizado.
+   Com a tela baixa, os modos (Tocar, Escrever, Exibir) e as ferramentas ficam numa linha só
+   (antes eram duas linhas, sobrando pouco para a partitura) e a barra de status afina.
+   ========================================================================== */
+@media (max-height:500px){
+  .tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:.2rem .4rem}
+  .tools::-webkit-scrollbar{display:none}
+  .tools .modes{flex:none;width:auto;margin:0 .4rem 0 0;order:-1}
+  .tools .modes .mode{flex:none;padding-left:.8rem;padding-right:.8rem}
+  .tools .tgroups{flex:none;overflow:visible;padding-bottom:0}
+  .status{min-height:1.7rem;padding:.15rem .6rem;font-size:.8rem}
+}

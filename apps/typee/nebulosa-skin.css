@@ -35,3 +35,37 @@
 
 /* [Nebulosa] assinatura "by Nebulosa Workspace" embaixo do nome (em duas linhas, para não alargar a barra) */
 .brand small.nb-by{font-size:9.5px;line-height:1.1;max-width:78px;white-space:normal;letter-spacing:.01em;opacity:.9}
+
+/* ==========================================================================
+   (1.6) CELULAR — vale com qualquer aparência (não depende de data-skin).
+   Fica aqui, e não no index.html, para continuar valendo quando o Typee for atualizado.
+   Barra de cima numa linha só (antes quebrava em 3 linhas e comia 1/4 da tela),
+   rolando para o lado, com Salvar e Abrir primeiro; faixa de ferramentas e rodapé mais baixos.
+   ========================================================================== */
+@media (max-width:900px),(max-height:500px){
+  .top{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 8px;gap:6px;-webkit-overflow-scrolling:touch}
+  .top::-webkit-scrollbar{display:none}
+  .top>*{flex:none}
+  .top .brand{margin-right:0}
+  .top .brand>div{display:none}
+  .top .title{flex:1 0 120px;min-width:120px;max-width:200px;padding:7px 8px;font-size:15px}
+  .top .spacer{display:none}
+  .top .btn{padding:7px 11px}
+  .top #saveMenu{order:1}.top #btnOpen{order:2}.top #newMenu{order:3}.top .seg{order:4}.top #helpMenu{order:5}.top #btnFocus{order:6}.top #btnTheme{order:7}.top #btnSkin{order:8}
+  .top #btnTab{display:none}
+  /* os menus que abrem (Novo, Salvar, Ajuda) não podem ser cortados pela barra que rola */
+  .top details.menu[open] .drop{position:fixed;top:52px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 70px);overflow:auto}
+  .tabs{padding:4px 8px 0}
+  .panel{min-height:50px;padding:5px 8px}
+  .statusbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:5px 8px}
+  .statusbar::-webkit-scrollbar{display:none}
+  .statusbar>*{flex:none}
+  .stage{padding:10px 6px 60px}
+  .stage.flow .paper{padding:26px 18px}
+}
+/* celular deitado: a tela é baixa, então as abas de ferramentas e o rodapé ficam ainda mais finos */
+@media (max-height:500px){
+  .tabs .tab{padding-top:4px;padding-bottom:4px}
+  .panel{min-height:44px}
+  .statusbar{padding:3px 8px}
+}

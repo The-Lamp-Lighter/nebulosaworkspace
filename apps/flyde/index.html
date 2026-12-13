@@ -457,6 +457,12 @@ function thumbOf(sl,wpx){
   const w=document.createElement('div'); w.style.cssText='position:absolute;inset:0;overflow:hidden';
   const s=mkSlide(sl); s.style.transformOrigin='0 0'; s.style.transform=`scale(${wpx/W})`; w.appendChild(s); return w;
 }
+/* [Nebulosa] (1.6) a miniatura usa a largura real do quadro, e não um valor fixo: no celular os quadros têm outro
+   tamanho e o slide saía cortado (ou com uma faixa preta do lado) */
+function nbAjustaMinis(root){
+  requestAnimationFrame(()=>{ (root||document).querySelectorAll('.tv>div>.slide').forEach(s=>{ const tv=s.parentElement.parentElement, w=tv.clientWidth; if(w) s.style.transform=`scale(${w/W})` }) });
+}
+addEventListener('resize',()=>nbAjustaMinis(document));
 
 /* ================= criação: elementos e layouts ================= */
 /* [Nebulosa] idiomas (0.6): o texto dos modelos nasce no idioma escolhido */
@@ -791,12 +797,13 @@ function renderStrip(){
     st.appendChild(t);
   });
   const add=document.createElement('button'); add.className='addthumb'; add.textContent=nbTH('＋ Slide'); add.onclick=()=>isMap()?addMapSlide():openLayouts(); st.appendChild(add);
+  nbAjustaMinis(st);
   const cur=$('.thumb.cur',st); if(cur) cur.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function openLayouts(){
   const g=$('#layoutGrid'); g.innerHTML='';
   LAYOUTS.forEach(([id,name,fn])=>{ const lt=document.createElement('div'); lt.className='lt'; const tv=document.createElement('div'); tv.className='tv'; tv.appendChild(thumbOf({bg:null,els:fn()},230)); lt.appendChild(tv); const s=document.createElement('small'); s.textContent=name; lt.appendChild(s); lt.onclick=()=>{$('#mLayout').classList.remove('show');addSlide(id)}; g.appendChild(lt) });
-  $('#mLayout').classList.add('show');
+  $('#mLayout').classList.add('show'); nbAjustaMinis(g);
 }
 
 /* ================= animações ================= */
@@ -992,7 +999,7 @@ function camTo(t,type,dur,back){
 function pOverview(){
   if(isMap()){ if(PL.trans) return; const f=deck.map.frames; let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; [...deck.map.els,...f].forEach(o=>{x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+o.w);y1=Math.max(y1,o.y+o.h)}); const w=x1-x0,h=y1-y0; PL.trans=true; camTo({cx:(x0+x1)/2,cy:(y0+y1)/2,s:Math.min(innerWidth/w,innerHeight/h)*.92,r:0,w,h},'direct',1400).then(()=>{PL.overviewed=true;PL.trans=false}); return }
   const g=$('#pOverGrid'); g.innerHTML=''; deck.slides.forEach((s,i)=>{ const lt=document.createElement('div'); lt.className='lt'; const tv=document.createElement('div'); tv.className='tv'; tv.appendChild(thumbOf(s,260)); lt.appendChild(tv); const sm=document.createElement('small'); sm.textContent=i+1; lt.appendChild(sm); lt.onclick=()=>{ $('#pOver').classList.remove('show'); if(i!==PL.i) goTo(i,i>PL.i?1:-1) }; g.appendChild(lt) });
-  $('#pOver').classList.toggle('show');
+  $('#pOver').classList.toggle('show'); nbAjustaMinis(g);
 }
 function pUpdate(){ $('#pCnt').textContent=(PL.i+1)+' / '+scenes().length; $('#pProg').style.width=((PL.i+1)/scenes().length*100)+'%'; $('#pNotes').textContent=scene_().notes||'(sem notas)' }
 function pClock(){}

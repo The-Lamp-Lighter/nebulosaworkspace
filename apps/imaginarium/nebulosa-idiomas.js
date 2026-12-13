@@ -8,6 +8,8 @@
 (function () {
   var I = window.NebulosaIdiomas; if (!I) return;
   I.registrar({
+    "Painéis": ["Panels", "Paneles"], // (1.6) celular
+    "Mostrar ou esconder os painéis (camadas, cores, histórico…)": ["Show or hide the panels (layers, colors, history…)", "Mostrar u ocultar los paneles (capas, colores, historial…)"],
     "Adicionar uma camada de ajuste": ["Add an adjustment layer", "Añadir una capa de ajuste"],
     "Abra ou crie um documento.": ["Open or create a document.", "Abre o crea un documento."],
     "O documento não tem camadas de ajuste visíveis para exportar.": ["The document has no visible adjustment layers to export.", "El documento no tiene capas de ajuste visibles para exportar."],

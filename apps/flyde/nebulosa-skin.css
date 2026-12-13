@@ -35,3 +35,35 @@
 
 /* [Nebulosa] assinatura "by Nebulosa Workspace" embaixo do nome (em duas linhas, para não alargar a barra) */
 .brand small.nb-by{font-size:9.5px;line-height:1.1;max-width:78px;white-space:normal;letter-spacing:.01em;opacity:.9}
+
+/* ==========================================================================
+   (1.6) CELULAR — vale com qualquer aparência (não depende de data-skin).
+   Fica aqui, e não no index.html, para continuar valendo quando o Flyde for atualizado.
+   Barra de cima numa linha só rolando para o lado (antes: até 4 linhas), Apresentar e
+   Exportar primeiro; tira de miniaturas mais baixa, sobrando mais tela para o slide.
+   ========================================================================== */
+@media (max-width:900px),(max-height:500px){
+  .top{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 8px;gap:6px}
+  .top::-webkit-scrollbar{display:none}
+  .top>*{flex:none}
+  .top .brand>div,.top #modeBadge,.top .spacer,.top #btnKeys{display:none}
+  .top .title{flex:1 0 120px;min-width:120px;max-width:200px;font-size:15px}
+  .top #btnL{order:-2}.top .brand{order:-1}
+  .top #btnPlay{order:1}.top #saveMenu{order:2}.top #btnOpen{order:3}.top #newMenu{order:4}.top #btnR{order:5}
+  .top #btnUndo{order:6}.top #btnRedo{order:7}.top #helpMenu{order:8}.top #btnPlayHere{order:9}.top #btnTheme{order:10}.top #btnSkin{order:11}
+  .top details.menu[open] .drop{position:fixed;top:52px;left:8px;right:8px;width:auto;min-width:0;max-height:calc(100dvh - 70px);overflow:auto}
+  .qbar{top:8px;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+  .qbar button{white-space:nowrap;font-size:13px}
+  .strip{height:98px;gap:10px;padding:10px}
+  .thumb,.thumb .tv,.addthumb{width:128px}
+  .thumb .tv,.addthumb{height:72px}
+  .thumb .ta,.thumb:hover .ta{display:none}
+  .thumb.cur .ta{display:flex}
+  .zoombar{right:8px;bottom:8px}
+}
+@media (max-height:500px){
+  .strip{height:74px;padding:7px 10px}
+  .thumb,.thumb .tv,.addthumb{width:96px}
+  .thumb .tv,.addthumb{height:54px}
+  .thumb .tn{min-width:18px;height:18px;font-size:10px}
+}

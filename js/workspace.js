@@ -52,7 +52,7 @@
   /* ---------- utilidades ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
-  const VERSION = window.NEBULOSA_VERSAO || '1.4';
+  const VERSION = window.NEBULOSA_VERSAO || '1.6';
   const TEMAS = window.NEBULOSA_TEMAS || [];
   const ACESSOS = window.NebulosaAcessos;
   // (0.5) créditos: os mesmos em todos os programas (a ponte tem a mesma informação)
@@ -71,6 +71,8 @@
   const ICONS = window.NEBULOSA_ICONS || {};
   const LOGO = '<img src="assets/img/logo-112.png" alt="" aria-hidden="true" draggable="false">';
   const LOGO_BIG = '<img src="assets/img/logo-320.png" alt="Nebulosa Workspace" draggable="false">';
+  // (1.6) celular: em pé (barra de programas embaixo) e deitado (tela baixa: trilho fino de ícones à esquerda)
+  const MQ_EMPE = '(max-width:820px)', MQ_DEITADO = '(min-width:821px) and (max-height:500px)';
   const DOA = window.NEBULOSA_DOACAO && window.NEBULOSA_DOACAO.pix ? window.NEBULOSA_DOACAO : null;
   const NOTIF = window.NebulosaNotificacoes;
   const RECENTES = window.NebulosaRecentes, BACKUP = window.NebulosaBackup; // (0.8)
@@ -136,7 +138,7 @@
       `<button class="ritem" id="rAbout"><span class="ric">${ICONS.info}</span><span class="rl">Sobre o Workspace</span></button></div>`;
     $('#rail').innerHTML = h;
     // (0.8) celular: o item atual sempre à vista na barra de baixo, e o esmaecido indica que dá para rolar
-    if (matchMedia('(max-width:820px)').matches) { const cur = $('#rail [aria-current="page"]'); if (cur) cur.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
+    if (matchMedia(MQ_EMPE).matches) { const cur = $('#rail [aria-current="page"]'); if (cur) cur.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
     dicaRolagem();
   }
   function dicaRolagem() {
@@ -147,7 +149,11 @@
   }
   $('#rail').addEventListener('scroll', dicaRolagem, { passive: true });
   addEventListener('resize', dicaRolagem);
+  // (1.6) escolheu um programa no menu: o menu se recolhe na hora (antes ficava aberto por cima das
+  // primeiras abas até o mouse sair dele) e só volta a abrir quando o mouse sai e entra de novo
+  $('#rail').addEventListener('mouseleave', () => $('#rail').classList.remove('recolher'));
   $('#rail').addEventListener('click', e => {
+    if (e.target.closest('[data-go]')) $('#rail').classList.add('recolher');
     const g = e.target.closest('[data-go]');
     if (g) { if (g.dataset.go === 'home') goHome(); else openApp(g.dataset.go, g); return; }
     if (e.target.closest('#brand')) goHome();
@@ -198,7 +204,9 @@
     return `<button class="card ${a.soon ? 'off' : ''}" data-open="${a.id}" style="animation-delay:${i * 60 + 60}ms" aria-label="Abrir ${esc(nome)}${a.funcao ? ': ' + esc(a.funcao) : ''}"><div class="art" style="background:${grad(a)}">${ICONS[a.icon]}<span class="tag">${esc(a.tag)}</span></div><div class="cbody"><h3>${esc(nome)}${ST[a.id].open ? '<span class="badge">aberto</span>' : ''}${a.soon ? '<span class="badge soon">em breve</span>' : ''}</h3>${a.funcao ? `<p class="fn">${esc(a.funcao)}</p>` : ''}<p>${esc(a.desc)}</p><span class="go">${a.soon ? 'Saiba mais' : 'Abrir'} <i>→</i></span></div></button>`;
   }
   function manifestoHtml(cls) {
-    return `<section class="manifesto ${cls || ''}" aria-labelledby="mfT"><h2 id="mfT">${esc(MANIFESTO.titulo)}</h2>${MANIFESTO.paragrafos.map(p => `<p>${esc(p)}</p>`).join('')}</section>`;
+    // (1.6) na tela inicial do celular só o primeiro parágrafo aparece; "Ler mais" mostra o resto
+    const mais = cls ? '' : `<button class="lnk mfmais" data-mfmais aria-expanded="false">Ler mais</button>`;
+    return `<section class="manifesto ${cls || ''}" aria-labelledby="mfT"><h2 id="mfT">${esc(MANIFESTO.titulo)}</h2>${MANIFESTO.paragrafos.map(p => `<p>${esc(p)}</p>`).join('')}${mais}</section>`;
   }
   // (0.8) dica do dia: muda a cada dia; "Outra dica" passa para a próxima (só nesta visita)
   let dicaPasso = 0;
@@ -271,6 +279,8 @@
     if (fe) { abrirFerramenta(fe.dataset.ferr, fe); return; }
     if (e.target.closest('[data-novidades]')) { openNovidades(); return; }
     if (e.target.closest('[data-backup]')) { openBackup(); return; }
+    const mm = e.target.closest('[data-mfmais]');
+    if (mm) { const s = mm.closest('.manifesto'), ab = s.classList.toggle('aberto'); mm.setAttribute('aria-expanded', ab); mm.textContent = ab ? 'Ler menos' : 'Ler mais'; return; }
   });
 
   /* ---------- abrir, mostrar e fechar programas ---------- */
@@ -354,8 +364,8 @@
   }
   function expandFrom(el, a) {
     return new Promise(res => {
-      const r = el.getBoundingClientRect(), S0 = stageRect(), narrow = matchMedia('(max-width:820px)').matches;
-      const rl = narrow ? 0 : 72, S = { left: rl, top: S0.top, width: innerWidth - rl, height: S0.height };
+      const r = el.getBoundingClientRect(), S0 = stageRect(), narrow = matchMedia(MQ_EMPE).matches;
+      const rl = narrow ? 0 : matchMedia(MQ_DEITADO).matches ? 56 : 72, S = { left: rl, top: S0.top, width: innerWidth - rl, height: S0.height };
       busy = true;
       const ex = document.createElement('div');
       ex.className = 'expander';
@@ -561,7 +571,7 @@
   }
 
   /* ---------- painéis e janelas ---------- */
-  const POPS = ['skinPanel', 'palette', 'about', 'confirm', 'donate', 'notifPanel', 'acessos', 'mailPanel', 'langPanel', 'sendPanel', 'backup', 'novidades'];
+  const POPS = ['skinPanel', 'palette', 'about', 'confirm', 'donate', 'notifPanel', 'acessos', 'mailPanel', 'langPanel', 'sendPanel', 'backup', 'novidades', 'maisPanel'];
   /* (0.9) abrir logo depois de fechar: o fechamento animado em andamento é cancelado
      (antes, a janela reaberta sumia quando a animação de fechar terminava) */
   let popTk = 0;
@@ -876,6 +886,36 @@
     if ($('#skinPanel').classList.contains('show')) renderSkinPanel();
   }
   $('#btnLang').addEventListener('click', openLang);
+
+  /* (1.6) "Mais" (só no celular): o que não cabe na barra de cima */
+  function openMais() {
+    const p = $('#maisPanel');
+    if (visivel(p)) { closePops(); return; }
+    const it = (id, icon, t, s) => `<button class="mitem" data-mais="${id}">${plainRic(icon)}<span><b>${esc(t)}</b>${s ? `<small>${esc(s)}</small>` : ''}</span></button>`;
+    const fs = document.fullscreenEnabled && document.documentElement.requestFullscreen;
+    p.innerHTML = `<h3>Mais opções</h3><div class="mlist">` +
+      (IDI ? it('lang', ICONS.globe, 'Idioma', (IDI.lista.find(l => l.id === idioma()) || {}).nome || '') : '') +
+      it('mail', ICONS.send, 'Fale conosco', CONTATO_EMAIL) +
+      (DOA ? it('doe', ICONS.heart, 'Doe com Pix', 'Apoie o Nebulosa Workspace') : '') +
+      (fs ? it('fs', ICONS.home, document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia', 'Esconde a barra do navegador') : '') +
+      it('nov', ICONS.spark, 'Novidades', '') +
+      it('bak', ICONS.archive, 'Backup', 'Guardar ou restaurar seus dados') +
+      `<a class="mitem" href="${manualUrl(active)}" target="_blank" rel="noopener">${plainRic(ICONS.manual)}<span><b>Manuais</b></span></a>` +
+      it('sobre', ICONS.info, 'Sobre o Workspace', '') + `</div>`;
+    const ic = p.querySelector('[data-mais="fs"] .ric'); if (ic) ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+    closeOthers('maisPanel'); openPop(p);
+  }
+  $('#btnMais').addEventListener('click', openMais);
+  $('#maisPanel').addEventListener('click', e => {
+    if (e.target.closest('a.mitem')) { setTimeout(closePops, 150); return; }
+    const b = e.target.closest('[data-mais]'); if (!b) return;
+    const k = b.dataset.mais;
+    if (k === 'fs') { closePops(); $('#btnFs').click(); return; }
+    const acao = { lang: openLang, mail: openMail, doe: openDonate, nov: openNovidades, bak: () => openBackup(), sobre: openAbout }[k];
+    if (!acao) return;
+    closeOthers(''); // a próxima janela abre por cima do mesmo fundo escuro
+    acao();
+  });
   $('#langPanel').addEventListener('click', e => {
     const b = e.target.closest('[data-lang]');
     if (b) { trocarIdioma(b.dataset.lang); setTimeout(closePops, 180); }

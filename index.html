@@ -29,11 +29,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jura:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/workspace.css?v=1.4">
-<script src="js/theme.js?v=1.4"></script>
+<link rel="stylesheet" href="css/workspace.css?v=1.6">
+<script src="js/theme.js?v=1.6"></script>
 <!-- (0.6) idiomas: o motor fica na ponte (modo data-host) e os textos do Workspace em js/idiomas.js -->
-<script src="shared/nebulosa-bridge.js?v=1.4" data-host></script>
-<script src="js/idiomas.js?v=1.4"></script>
+<script src="shared/nebulosa-bridge.js?v=1.6" data-host></script>
+<script src="js/idiomas.js?v=1.6"></script>
 </head>
 <body data-view="home">
 <div id="bgglow"></div>
@@ -50,6 +50,8 @@
       <button class="chip" id="btnPal" title="Buscar programas e ações (Alt+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="t">Buscar</span><kbd>Alt K</kbd></button>
       <button class="chip lang" id="btnLang" title="Idioma: Português (Brasil), English, Español" aria-label="Idioma" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="t" id="langCurto" translate="no">PT</span></button>
       <button class="chip prim" id="btnSkin" title="Trocar a aparência do programa que você está usando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.6-2.2-.4-1.2.3-2.3 1.6-2.3H17a4 4 0 004-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="t">Aparência</span></button>
+      <!-- (1.6) celular: Doe, Fale conosco, Idioma, Tela cheia e outros ficam no menu "Mais" -->
+      <button class="chip mais" id="btnMais" title="Mais opções" aria-label="Mais opções" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       <button class="chip" id="btnFs" title="Tela cheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </header>
     <section id="stage">
@@ -72,6 +74,7 @@
 <div class="pop" id="sendPanel" role="dialog" aria-label="Mandar para…"></div>
 <div class="pop modal backup" id="backup" role="dialog" aria-label="Backup"></div>
 <div class="pop modal novidades" id="novidades" role="dialog" aria-label="Novidades"></div>
+<div class="pop" id="maisPanel" role="dialog" aria-label="Mais opções"></div>
 <div id="notifs" role="region" aria-label="Notificações" aria-live="polite"></div>
 <div id="toast" role="status"></div>
 
@@ -79,18 +82,18 @@
 
 <!-- Ordem importa: dados (ícones, programas, doação, tarefas, dicas, novidades) e módulos (QR, notificações, acessos,
      arquivos recentes, backup) antes da lógica do Workspace -->
-<script src="js/icons.js?v=1.4"></script>
-<script src="js/apps.js?v=1.4"></script>
-<script src="js/doacao.js?v=1.4"></script>
-<script src="js/tarefas.js?v=1.4"></script>
-<script src="js/dicas.js?v=1.4"></script>
-<script src="js/novidades.js?v=1.4"></script>
-<script src="js/qrcode.js?v=1.4"></script>
-<script src="js/notificacoes.js?v=1.4"></script>
-<script src="js/acessos.js?v=1.4"></script>
-<script src="js/recentes.js?v=1.4"></script>
-<script src="js/backup.js?v=1.4"></script>
-<script src="js/workspace.js?v=1.4"></script>
+<script src="js/icons.js?v=1.6"></script>
+<script src="js/apps.js?v=1.6"></script>
+<script src="js/doacao.js?v=1.6"></script>
+<script src="js/tarefas.js?v=1.6"></script>
+<script src="js/dicas.js?v=1.6"></script>
+<script src="js/novidades.js?v=1.6"></script>
+<script src="js/qrcode.js?v=1.6"></script>
+<script src="js/notificacoes.js?v=1.6"></script>
+<script src="js/acessos.js?v=1.6"></script>
+<script src="js/recentes.js?v=1.6"></script>
+<script src="js/backup.js?v=1.6"></script>
+<script src="js/workspace.js?v=1.6"></script>
 <!-- (0.9) rede de segurança: se a casca não conseguiu montar a página (logo depois de uma atualização do
      site o navegador pode misturar arquivos novos com cópias antigas, ou um arquivo pode ter vindo com erro),
      aparece um aviso com "Recarregar" em vez de uma tela vazia. -->

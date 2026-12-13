@@ -27,3 +27,25 @@
 :root[data-skin="nebulosa"] label.cp>input,:root[data-skin="nebulosa"] label.cp>select,:root[data-skin="nebulosa"] label.cp>textarea,:root[data-skin="nebulosa"] .in{border-color:#b9aee6}
 :root[data-skin="nebulosa"] input[type=range],:root[data-skin="nebulosa"] input[type=checkbox],:root[data-skin="nebulosa"] input[type=radio]{accent-color:#A778FF}
 :root[data-skin="nebulosa"] ::selection{background:rgba(167,120,255,.4)}
+
+/* ==========================================================================
+   (1.6) CELULAR — vale com qualquer aparência (não depende de data-skin).
+   Fica aqui, e não no index.html, para continuar valendo quando o PazNoBolso for atualizado.
+   Antes, no celular, o menu virava uma lista de ~1000 px em cima do conteúdo (era preciso rolar
+   tudo a cada tela) e os quadros com tabelas alargavam a página para 600 px.
+   Agora o menu é uma faixa que rola para o lado e as tabelas rolam dentro do quadro.
+   ========================================================================== */
+@media (max-width:860px){
+  .casca,.casca.fechado{grid-template-columns:minmax(0,1fr)}
+  .lado,.fechado .lado{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:.25rem;padding:.4rem .5rem;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--lin);scrollbar-width:none}
+  .lado::-webkit-scrollbar{display:none}
+  .lado>*{flex:none}
+  .lado .marca,.fechado .lado .marca{width:auto;padding:0 .35rem 0 .1rem;justify-content:flex-start}
+  .lado .marca>span,.lado .marca .nb-by,.lado .nav.mn,.lado .nbgrupo,.lado .rodape{display:none}
+  .lado nav{display:flex;flex-wrap:nowrap;gap:.2rem}
+  .lado .nav,.fechado .lado .nav{width:auto;flex:none;white-space:nowrap;padding:.45rem .65rem;justify-content:flex-start}
+  .fechado .lado .nav span{display:inline}
+  .duas{grid-template-columns:minmax(0,1fr)}
+  .cx{min-width:0;overflow-x:auto}
+  .topo{padding:.45rem .7rem;gap:.45rem}
+}

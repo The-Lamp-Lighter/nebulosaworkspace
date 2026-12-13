@@ -7,6 +7,24 @@
    ========================================================================== */
 window.NEBULOSA_NOVIDADES = [
   {
+    versao: '1.6',
+    itens: [
+      'Celular renovado: em pé, as abas ficam na barra de cima (os programas ganham uma linha inteira de espaço), a barra de baixo mostra o nome de cada programa e o que não cabe vai para o novo botão Mais.',
+      'Celular deitado: uma coluna fina de ícones à esquerda, no lugar do menu de computador que abria por cima do programa.',
+      'Página inicial compacta no celular: cartões menores e a apresentação recolhida, com Ler mais.',
+      'Programas no celular: barras numa linha só no Typee e no Flyde; Stardust e Imaginarium no tamanho certo da tela (antes apareciam encolhidos ou cortados), com os painéis do Imaginarium numa gaveta; o Fluxo vira uma coluna com prévia, linha do tempo e biblioteca; o menu do PazNoBolso vira uma faixa.',
+      'Correções: o menu lateral não se abre mais sozinho depois de um toque e se recolhe ao escolher um programa; miniaturas de slides do Flyde aparecem inteiras; o manual do Imaginarium cabe na tela do celular.',
+      'Versão 1.6 em todos os programas, manuais e páginas do Workspace.'
+    ]
+  },
+  {
+    versao: '1.5',
+    itens: [
+      '#pratododia: os avisos (como “Receita salva”) agora aparecem por cima das janelas abertas e do modo cozinha, em vez de ficarem escondidos atrás do fundo escuro.',
+      'Versão 1.5 em todos os programas, manuais e páginas do Workspace.'
+    ]
+  },
+  {
     versao: '1.4',
     itens: [
       'EmCanto: barra por contexto (Tocar, Escrever, Exibir), velocidade de estudo de 50% a 125% separada do andamento e contagem inicial de um compasso.',

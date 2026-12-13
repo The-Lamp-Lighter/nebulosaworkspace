@@ -1,0 +1,29 @@
+/* ==========================================================================
+   LêPraMim — (1.6) celular
+   Carregado depois de estilo.css e aparencia-nebulosa.css.
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* o "by Nebulosa Workspace" ficava por cima dos botões da barra de cima */
+  .marca .nb-by { display: none; }
+  .marca img { width: 34px; height: 34px; }
+}
+@media (max-width: 600px) {
+  .topo { padding: 6px 8px; gap: 4px; }
+  .topo-acoes { min-width: 0; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .topo-acoes::-webkit-scrollbar { display: none; }
+  .topo-acoes .bt { flex: none; }
+  .busca { height: 38px; }
+  .busca input { font-size: 16px; } /* 16 px: o iPhone não dá zoom sozinho ao tocar na busca */
+  #visaoBiblioteca { padding: 14px 12px 24px; }
+  .vazio-logo { max-width: min(260px, 70vw); height: auto; }
+  .estante { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 10px; }
+}
+/* celular deitado: barra de cima numa linha só e mais baixa */
+@media (max-height: 500px) {
+  .topo { height: 46px; flex-wrap: nowrap; padding: 4px 8px; }
+  .topo-acoes { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topo-acoes::-webkit-scrollbar { display: none; }
+  .topo .busca { order: 0; flex: 1 1 140px; width: auto; height: 34px; }
+  .marca-nome, .marca .nb-by { display: none; }
+  .vazio-logo { max-height: 120px; width: auto; }
+}

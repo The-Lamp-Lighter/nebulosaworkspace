@@ -4200,7 +4200,9 @@ PD.ui = (function () {
     const voltarPara = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     let fechada = false, ocupada = false;
     const limpar = () => {
-      if (fechada) return; fechada = true; d.remove(); if (aoFechar) aoFechar();
+      if (fechada) return; fechada = true;
+      const av = d.querySelector('#avisos'); if (av) document.body.appendChild(av);    // os avisos continuam visíveis depois
+      d.remove(); if (aoFechar) aoFechar();
       // o foco volta ao botão que abriu a janela (se ele ainda existe e nenhuma outra janela abriu)
       if (voltarPara && voltarPara.isConnected && !document.querySelector('dialog[open]')) { try { voltarPara.focus({ preventScroll: true }); } catch (_) { /* nada */ } }
     };
@@ -4283,6 +4285,10 @@ PD.ui = (function () {
   /** Aviso rápido no pé da tela. acao: { rotulo, fn } vira um botão (ex.: Desfazer). */
   UI.aviso = (mensagem, tipo = 'ok', { acao = null, ms = null } = {}) => {
     const caixa = document.getElementById('avisos');
+    // com uma janela aberta (ou o modo cozinha), o aviso aparece dentro dela: senão ficaria atrás do fundo escuro
+    const janela = [...document.querySelectorAll('dialog[open]')].pop();
+    const lugar = janela || document.body;
+    if (caixa.parentNode !== lugar) lugar.appendChild(caixa);
     const el = document.createElement('div');
     el.className = 'aviso' + (tipo === 'erro' ? ' aviso-erro' : '');
     el.innerHTML = h`<span>${mensagem}</span>${acao ? h`<button type="button">${acao.rotulo}</button>` : ''}`;
@@ -4467,7 +4473,7 @@ PD.telas.inicio = {
         <img src="${R.mascote}" alt="" width="417" height="640">
       </figure>
 
-      <p class="inicio-pe">${PD.NOME} versão ${PD.APP_VERSAO}, por ${PD.AUTOR} · ${PD.EQUIPE}. Funciona sem internet: seus dados ficam somente neste dispositivo.<br><span class="nb-rodape">Nebulosa Workspace - um pacote de programas simples, bonitos e que funcionam direto no navegador. Versão ${(window.NebulosaSkin && NebulosaSkin.versao) || '1.4'}</span></p><!-- [Nebulosa] rodapé -->
+      <p class="inicio-pe">${PD.NOME} versão ${PD.APP_VERSAO}, por ${PD.AUTOR} · ${PD.EQUIPE}. Funciona sem internet: seus dados ficam somente neste dispositivo.<br><span class="nb-rodape">Nebulosa Workspace - um pacote de programas simples, bonitos e que funcionam direto no navegador. Versão ${(window.NebulosaSkin && NebulosaSkin.versao) || '1.6'}</span></p><!-- [Nebulosa] rodapé -->
     </div>`;
   },
   depois(raiz) {
@@ -7399,6 +7405,7 @@ PD.cozinha = (function () {
     clearInterval(e.intervalo);
     try { if (e.trava) e.trava.release(); } catch (_) { /* nada */ }
     document.removeEventListener('visibilitychange', aoVoltar);
+    const av = e.dlg.querySelector('#avisos'); if (av) document.body.appendChild(av);
     if (e.dlg.open) e.dlg.close();
     e.dlg.remove();
     if (e.voltarPara && e.voltarPara.isConnected) try { e.voltarPara.focus(); } catch (_) { /* nada */ }
