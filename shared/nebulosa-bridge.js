@@ -501,8 +501,8 @@
     'Autores e idealizadores:': ['Authors and creators:', 'Autores e idealizadores:'],
     'Equipe de produção': ['Production team', 'Equipo de producción'],
     'Equipe de produção:': ['Production team:', 'Equipo de producción:'],
-    'Equipe de Produção Lamp Lighter': ['Lamp Lighter Production Team', 'Equipo de Producción Lamp Lighter'],
-    'Márcio Willians Barreto de Andrade e Raul Goulart de Andrade': ['Márcio Willians Barreto de Andrade and Raul Goulart de Andrade', 'Márcio Willians Barreto de Andrade y Raul Goulart de Andrade'],
+    'Lamp Lighter': ['Lamp Lighter', 'Lamp Lighter'],
+    'Lamp Lighter': ['Lamp Lighter', 'Lamp Lighter'],
     // (0.8)
     'Relatar um problema': ['Report a problem', 'Informar un problema'],
     'O que aconteceu:': ['What happened:', 'Qué pasó:'],
@@ -620,8 +620,8 @@
   function sufixo() { var l = I ? I.atual() : 'pt-BR'; return l === 'en' ? '.en' : l === 'es' ? '.es' : ''; }
   function comIdioma(u) { var s = sufixo(); return s ? u.replace(/\.html(#|$)/, s + '.html$1') : u; }
   var CREDITOS = {
-    autores: 'Márcio Willians Barreto de Andrade e Raul Goulart de Andrade',
-    equipe: 'Equipe de Produção Lamp Lighter'
+    autores: 'Lamp Lighter',
+    equipe: 'Lamp Lighter'
   };
   var AJ_CSS =
     '#nbAjudaOv{position:fixed;inset:0;z-index:2147483001;background:rgba(10,11,28,.62);display:grid;place-items:center;padding:16px;box-sizing:border-box;font:14px/1.4 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +

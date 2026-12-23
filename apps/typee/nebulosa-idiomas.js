@@ -305,7 +305,7 @@
     // sobre e impressão
     'Um editor de documentos simples e sem pressa, da família Nebulosa.': ['A simple, unhurried document editor from the Nebulosa family.', 'Un editor de documentos sencillo y sin prisas, de la familia Nebulosa.'],
     'Quem acompanha você por aqui é o Nebi, o mascote da Nebulosa.': ['Keeping you company here is Nebi, the Nebulosa mascot.', 'Quien te acompaña por aquí es Nebi, la mascota de Nebulosa.'],
-    'Autores e idealizadores: Márcio Willians Barreto de Andrade e Raul Goulart de Andrade': ['Authors and creators: Márcio Willians Barreto de Andrade and Raul Goulart de Andrade', 'Autores e idealizadores: Márcio Willians Barreto de Andrade y Raul Goulart de Andrade'],
+    'Autores e idealizadores: Lamp Lighter': ['Authors and creators: Lamp Lighter', 'Autores e idealizadores: Lamp Lighter'],
     'Imprimir': ['Print', 'Imprimir'],
     'Mostrar o número da página': ['Show the page number', 'Mostrar el número de página'],
     'Incluir data, hora e nome do app (carimbo do navegador)': ['Include date, time and app name (browser stamp)', 'Incluir fecha, hora y nombre de la app (sello del navegador)'],

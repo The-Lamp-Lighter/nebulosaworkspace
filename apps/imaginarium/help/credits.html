@@ -30,9 +30,9 @@
   <p class="version">Versão 2.0 — Editor Gráfico Offline</p>
   <dl>
     <dt>Autores e idealizadores</dt>
-    <dd>Márcio Willians Barreto de Andrade e Raul Goulart de Andrade</dd>
+    <dd>Lamp Lighter</dd>
     <dt style="margin-top:10px">Equipe de produção</dt>
-    <dd>Equipe de Produção Lamp Lighter</dd><!-- [Nebulosa] créditos (0.5) -->
+    <dd>Lamp Lighter</dd><!-- [Nebulosa] créditos (0.5) -->
   </dl>
   <div class="notes">
     <p>Projeto desenvolvido para uso pessoal e educacional.</p>
@@ -45,8 +45,8 @@
   // [Nebulosa] idiomas (0.6): créditos em inglês e espanhol, conforme o idioma escolhido no Nebulosa Workspace
   (function () {
     var L; try { L = localStorage.getItem('nebulosa.idioma'); } catch (e) {}
-    var T = { en: ['Imaginarium logo', 'Version 2.0 — Offline Graphics Editor', 'Authors and creators', 'Márcio Willians Barreto de Andrade and Raul Goulart de Andrade', 'Production team', 'Lamp Lighter Production Team', 'Project developed for personal and educational use.', 'All rights to the respective formats belong to their owners.', 'Interface created exclusively for Imaginarium.', 'Credits — Imaginarium', 'Opening PDFs uses PDF.js (Mozilla, Apache License 2.0).'],
-              es: ['Logotipo de Imaginarium', 'Versión 2.0 — Editor Gráfico sin Conexión', 'Autores e idealizadores', 'Márcio Willians Barreto de Andrade y Raul Goulart de Andrade', 'Equipo de producción', 'Equipo de Producción Lamp Lighter', 'Proyecto desarrollado para uso personal y educativo.', 'Todos los derechos de los respectivos formatos pertenecen a sus propietarios.', 'Interfaz creada exclusivamente para Imaginarium.', 'Créditos — Imaginarium', 'Abrir PDF usa PDF.js (Mozilla, licencia Apache 2.0).'] }[L];
+    var T = { en: ['Imaginarium logo', 'Version 2.0 — Offline Graphics Editor', 'Authors and creators', 'Lamp Lighter', 'Production team', 'Lamp Lighter', 'Project developed for personal and educational use.', 'All rights to the respective formats belong to their owners.', 'Interface created exclusively for Imaginarium.', 'Credits — Imaginarium', 'Opening PDFs uses PDF.js (Mozilla, Apache License 2.0).'],
+              es: ['Logotipo de Imaginarium', 'Versión 2.0 — Editor Gráfico sin Conexión', 'Autores e idealizadores', 'Lamp Lighter', 'Equipo de producción', 'Lamp Lighter', 'Proyecto desarrollado para uso personal y educativo.', 'Todos los derechos de los respectivos formatos pertenecen a sus propietarios.', 'Interfaz creada exclusivamente para Imaginarium.', 'Créditos — Imaginarium', 'Abrir PDF usa PDF.js (Mozilla, licencia Apache 2.0).'] }[L];
     if (!T) return;
     document.documentElement.lang = L;
     document.querySelector('img').alt = T[0];
@@ -58,5 +58,6 @@
   // Esc fecha a janela de créditos (avisa o aplicativo)
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage('imaginarium:close', '*'); });
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>

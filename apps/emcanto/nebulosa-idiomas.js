@@ -719,7 +719,7 @@
     'Ode à Alegria': ['Ode to Joy', 'Oda a la Alegría'],
     'Tema da 9ª Sinfonia (1824, domínio público), com colcheias e notas pontuadas. Sem letra: experimente as vocalizações Ah, Oh, Hum e Lá.': ['Theme from the 9th Symphony (1824, public domain), with eighth notes and dotted notes. No lyrics: try the vocalizations Ah, Oh, Hum and La.', 'Tema de la 9.ª Sinfonía (1824, dominio público), con corcheas y notas con puntillo. Sin letra: prueba las vocalizaciones Ah, Oh, Hum y La.'],
     'Demonstração EmCanto': ['EmCanto demo', 'Demostración EmCanto'],
-    'Márcio Willians Barreto de Andrade e Raul Goulart de Andrade · Equipe de Produção Lamp Lighter': ['Márcio Willians Barreto de Andrade and Raul Goulart de Andrade · Lamp Lighter Production Team', 'Márcio Willians Barreto de Andrade y Raul Goulart de Andrade · Equipo de Producción Lamp Lighter'],
+    'Lamp Lighter': ['Lamp Lighter', 'Lamp Lighter'],
     // ---------- (1.3) textos novos e frases montadas ----------
     'Alterações não salvas': ['Unsaved changes', 'Cambios sin guardar'],
     'Há alterações em “{1}” que ainda não foram salvas em arquivo.': ['There are changes in “{1}” that have not been saved to a file yet.', 'Hay cambios en «{1}» que todavía no se guardaron en un archivo.'],

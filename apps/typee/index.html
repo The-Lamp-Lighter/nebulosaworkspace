@@ -531,7 +531,7 @@ body.focus .main{grid-template-columns:1fr}
   <div id="aboutArt" style="width:150px;height:150px"></div>
   <h4 style="font-size:22px">Typee</h4>
   <p class="hint">Um editor de documentos simples e sem pressa, da família Nebulosa.<br>Quem acompanha você por aqui é o Nebi, o mascote da Nebulosa.</p>
-  <p class="hint" style="font-size:12.5px"><!-- [Nebulosa] créditos -->Autores e idealizadores: Márcio Willians Barreto de Andrade e Raul Goulart de Andrade<br>Equipe de Produção Lamp Lighter</p>
+  <p class="hint" style="font-size:12.5px"><!-- [Nebulosa] créditos -->Autores e idealizadores: Lamp Lighter</p>
   <p class="hint" style="font-size:12.5px"><a href="#" data-help="termos">Termos de uso</a> · <a href="#" data-help="privacidade">Privacidade</a> · <a href="#" data-help="creditos">Créditos e licenças</a></p>
   <div class="row"><button class="btn primary" id="aboutOk">Fechar</button></div>
 </div></div>
@@ -1885,5 +1885,6 @@ document.addEventListener('mousedown',e=>{ const hm=$('#helpMenu'); if(hm&&!e.ta
 window.__typee={get hist(){return [hist.length,hi]},preparePrint,endPrint,paginate,get pages(){return pages},get PG(){return PG},dims,undo,redo,setLayout,exportDocx:async()=>buildDocx()};
 })();
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>

@@ -71,7 +71,7 @@
       el('p', { class: 'autor', text: cfg.NOME }),
       el('p', { text: 'Versão ' + cfg.VERSAO }),
       el('p', { text: 'Autores e idealizadores: ' + cfg.AUTOR }), // [Nebulosa] créditos (0.5)
-      el('p', { text: cfg.EQUIPE || 'Equipe de Produção Lamp Lighter' }),
+      el('p', { text: cfg.EQUIPE || 'Lamp Lighter' }),
       el('p', { class: 'nota', text: 'Finalidade: ' + cfg.FINALIDADE.toLowerCase() + '.' }),
       el('p', { class: 'nota', text: 'Leitor de ebooks, documentos e audiobooks que funciona sem internet. Nenhum conteúdo sai deste computador.' }),
       el('p', { class: 'nota', text: 'Componentes de terceiros: PDF.js (Mozilla, Apache 2.0). Opcionais: Piper e ONNX Runtime (MIT), voz Cadu (CC0), Tesseract.js (Apache 2.0), Mammoth.js (BSD) e lamejs (LGPL).' })

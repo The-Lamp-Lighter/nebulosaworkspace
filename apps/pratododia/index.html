@@ -23,8 +23,8 @@
 <!--
   ============================================================================
    #pratododia · gerenciador de receitas culinárias pessoais
-   Autores e idealizadores: Márcio Willians Barreto de Andrade e Raul Goulart de Andrade
-   Equipe de Produção Lamp Lighter
+   Autores e idealizadores: Lamp Lighter
+   Lamp Lighter
   ············································································
    ARQUIVO ÚNICO: tudo o que o aplicativo precisa está aqui dentro.
    Funciona sem internet. Nenhum dado sai deste dispositivo.
@@ -973,8 +973,8 @@ dialog.cozinha::backdrop { background: var(--papel); }
 
 var PD = (typeof window !== 'undefined' ? window : globalThis).PD = {
   APP_VERSAO: '1.1.0',
-  AUTOR: 'Márcio Willians Barreto de Andrade e Raul Goulart de Andrade', // [Nebulosa] autores e idealizadores (0.5)
-  EQUIPE: 'Equipe de Produção Lamp Lighter',
+  AUTOR: 'Lamp Lighter', // [Nebulosa] autores e idealizadores (0.5)
+  EQUIPE: 'Lamp Lighter',
   NOME: '#pratododia',
   telas: {},     // PD.telas.nome = { titulo, render(parametros) }
   acao: {},      // PD.acao.nome(elemento, evento)  ← data-a="nome"
@@ -4116,7 +4116,7 @@ PD.ui = (function () {
         <button class="bt bt-icone bt-pequeno" data-a="tema" aria-label="${escuro ? 'Usar tema claro' : 'Usar tema escuro'}" title="${escuro ? 'Tema claro' : 'Tema escuro'}">${ic(escuro ? 'sol' : 'lua')}</button>
       </div>`;
     document.getElementById('rodape').innerHTML = h`<b class="tri-claro"><span class="a" translate="no">#prato</span><span class="b" translate="no">do</span><span class="c" translate="no">dia</span></b>
-      <span>versão ${e ? e.config.versao : PD.APP_VERSAO}</span><span>por ${PD.AUTOR} · ${PD.EQUIPE}</span><span>Seus dados ficam somente neste dispositivo.</span>`;
+      <span>versão ${e ? e.config.versao : PD.APP_VERSAO}</span><span>por ${PD.AUTOR}</span><span>Seus dados ficam somente neste dispositivo.</span>`;
     const naBarra = UI.MENU.filter((m) => m.barra);
     const foraDaBarra = !naBarra.some((m) => rota.tela === m.id || (m.id === 'receitas' && (rota.tela === 'receita' || rota.tela === 'editor')));
     document.getElementById('barra').innerHTML = h`${naBarra.map((m) => h`<a href="#/${m.id}" ${atual(m.id)}>${ic(m.icone)}<span>${m.rotulo}</span></a>`)}
@@ -4473,7 +4473,7 @@ PD.telas.inicio = {
         <img src="${R.mascote}" alt="" width="417" height="640">
       </figure>
 
-      <p class="inicio-pe">${PD.NOME} versão ${PD.APP_VERSAO}, por ${PD.AUTOR} · ${PD.EQUIPE}. Funciona sem internet: seus dados ficam somente neste dispositivo.<br><span class="nb-rodape">Nebulosa Workspace - um pacote de programas simples, bonitos e que funcionam direto no navegador. Versão ${(window.NebulosaSkin && NebulosaSkin.versao) || '1.6'}</span></p><!-- [Nebulosa] rodapé -->
+      <p class="inicio-pe">${PD.NOME} versão ${PD.APP_VERSAO}, por ${PD.AUTOR}. Funciona sem internet: seus dados ficam somente neste dispositivo.<br><span class="nb-rodape">Nebulosa Workspace - um pacote de programas simples, bonitos e que funcionam direto no navegador. Versão ${(window.NebulosaSkin && NebulosaSkin.versao) || '1.6'}</span></p><!-- [Nebulosa] rodapé -->
     </div>`;
   },
   depois(raiz) {
@@ -7848,5 +7848,6 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
 <script>/* [Nebulosa] integração com o Nebulosa Workspace: aviso de alterações não salvas no arquivo */
 window.__nebulosaDirty = function () { return !!(window.PD && PD.dados && PD.dados.estado && PD.dados.sujo); };
 </script>
+<script>/* link Lamp Lighter */(()=>{const U='https://the-lamp-lighter.github.io/LampLighter/',R=/(Lamp ?Lighter)/i;function f(){const w=document.createTreeWalker(document.body,4),l=[];let n;while(n=w.nextNode())if(R.test(n.data)&&!n.parentElement.closest('a,script,style,textarea,option,title,svg,[contenteditable]'))l.push(n);for(const t of l){const s=document.createDocumentFragment();t.data.split(R).forEach((p,i)=>{if(i%2){const a=document.createElement('a');a.href=U;a.target='_blank';a.rel='noopener';a.textContent='Lamp Lighter';a.style.cssText='color:inherit;text-decoration:underline';s.append(a)}else s.append(p)});t.replaceWith(s)}}let q;const o=()=>{f();new MutationObserver(()=>{clearTimeout(q);q=setTimeout(f,150)}).observe(document.body,{childList:true,subtree:true,characterData:true})};document.body?o():addEventListener('DOMContentLoaded',o)})()</script>
 </body>
 </html>

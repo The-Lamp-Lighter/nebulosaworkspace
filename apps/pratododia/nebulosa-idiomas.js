@@ -819,7 +819,7 @@
 (function () {
   var I = window.NebulosaIdiomas; if (!I) return;
   I.registrar({ // (0.6) créditos
-    'por Márcio Willians Barreto de Andrade e Raul Goulart de Andrade': ['by Márcio Willians Barreto de Andrade and Raul Goulart de Andrade', 'por Márcio Willians Barreto de Andrade y Raul Goulart de Andrade']
+    'por Lamp Lighter': ['by Lamp Lighter', 'por Lamp Lighter']
   });
 })();
 

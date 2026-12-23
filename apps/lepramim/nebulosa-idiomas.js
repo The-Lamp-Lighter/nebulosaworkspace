@@ -110,7 +110,7 @@
     'Português (Brasil), English, Español': ['Português (Brasil), English, Español', 'Português (Brasil), English, Español'],
     'Versão {1}': ['Version {1}', 'Versión {1}'],
     'Autores e idealizadores: {1}': ['Authors and creators: {1}', 'Autores e idealizadores: {1}'],
-    'Equipe de Produção Lamp Lighter': ['Lamp Lighter Production Team', 'Equipo de Producción Lamp Lighter'],
+    'Lamp Lighter': ['Lamp Lighter', 'Lamp Lighter'],
     'Finalidade: uso doméstico.': ['Purpose: home use.', 'Finalidad: uso doméstico.'],
     'Uso doméstico': ['Home use', 'Uso doméstico'],
     'Leitor de ebooks, documentos e audiobooks que funciona sem internet. Nenhum conteúdo sai deste computador.': ['Ebook, document and audiobook reader that works offline. No content leaves this computer.', 'Lector de ebooks, documentos y audiolibros que funciona sin internet. Ningún contenido sale de esta computadora.'],

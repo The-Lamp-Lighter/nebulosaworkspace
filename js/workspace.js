@@ -56,7 +56,7 @@
   const TEMAS = window.NEBULOSA_TEMAS || [];
   const ACESSOS = window.NebulosaAcessos;
   // (0.5) créditos: os mesmos em todos os programas (a ponte tem a mesma informação)
-  const CREDITOS = { autores: 'Márcio Willians Barreto de Andrade e Raul Goulart de Andrade', equipe: 'Equipe de Produção Lamp Lighter' };
+  const CREDITOS = { autores: 'Lamp Lighter', equipe: 'Lamp Lighter' };
   const RODAPE = 'Nebulosa Workspace - um pacote de programas simples, bonitos e que funcionam direto no navegador. Versão ' + VERSION;
   const MANIFESTO = {
     titulo: 'Bem-vindo ao Nebulosa Workspace',

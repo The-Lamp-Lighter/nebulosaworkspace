@@ -74,7 +74,7 @@
     'Alterações não guardadas': ['Unsaved changes', 'Cambios sin guardar'],
     'Guardado às {1}': ['Saved at {1}', 'Guardado a las {1}'],
     'Sem alterações pendentes': ['No pending changes', 'Sin cambios pendientes'],
-    'Autores e idealizadores: Márcio Willians Barreto de Andrade e Raul Goulart de Andrade · Equipe de Produção Lamp Lighter': ['Authors and creators: Márcio Willians Barreto de Andrade and Raul Goulart de Andrade · Lamp Lighter Production Team', 'Autores e idealizadores: Márcio Willians Barreto de Andrade y Raul Goulart de Andrade · Equipo de Producción Lamp Lighter'],
+    'Autores e idealizadores: Lamp Lighter': ['Authors and creators: Lamp Lighter', 'Autores e idealizadores: Lamp Lighter'],
     // tela inicial
     'Orçamento doméstico no seu computador, sem internet.': ['Household budget on your computer, offline.', 'Presupuesto doméstico en tu computadora, sin internet.'],
     'Abrir arquivo de dados': ['Open data file', 'Abrir archivo de datos'],
